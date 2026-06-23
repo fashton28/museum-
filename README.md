@@ -23,14 +23,14 @@ npm run build  # production build
 | Liquid warp | `shaders/LiquidWarpEffect.ts` | Fullscreen `mainUv` distortion (simplex noise, radial + swirl) driven by damped scroll+drag velocity (`uVelocity`) and the click-dive envelope (`uBoost`). |
 | Grain | `shaders/GrainEffect.ts` | Custom chunky animated speckle, luminance-weighted. |
 | Camera | `components/CameraRig.tsx` | Wheel scroll = descend/pour; pointer drag = orbit (dx) + depth (dy), with click suppression past 8px of drag. Dive targets capture the tile's live world pose (rings rotate). Single palette — the original blue only. ⚠ pose dummies must be `PerspectiveCamera` — `Object3D.lookAt` points +Z, cameras look −Z. |
-| Audio | `lib/audioEngine.ts` | WebAudio: ambient loop + brown-noise warp layer through a shared lowpass. Motion (velocity/boost) raises warp gain, bends ambient pitch, and opens the filter — the "harder warping sound". |
+| Audio | `lib/audioEngine.ts` | WebAudio: a steady ambient loop through a lowpass into master. No scroll/swipe reactivity — toggling sound on plays the ambient bed at a fixed level. |
 | Modal | `components/ui/Overlay.tsx` | CSS `backdrop-filter` blur over the still-rendering canvas. ESC or ✕ to close. |
 | State | `lib/store.ts` | zustand; per-frame values written transiently via `setState` (no React re-renders in the frame loop). |
 
 ## Replacing the placeholders
 
 - **Tile images** — drop portraits into `public/tiles/01.jpg … 12.jpg` (600×800-ish, any grayscale/color — they're duotoned in-shader) and edit names/roles/positions in `lib/tilesData.ts`.
-- **Audio** — replace `public/audio/ambient.wav` (base loop) and `public/audio/warp.wav` (motion layer) with any seamless loops.
+- **Audio** — replace `public/audio/ambient.wav` (the ambient bed) with any seamless loop.
 - **Copy** — phrases live at the top of `lib/textTexture.ts`.
 
 ## Dev screenshots
